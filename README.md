@@ -25,10 +25,16 @@ The top 20% by priority get the voucher.
 | Simple rule: time away x spend | £9,131 |
 | **Our model (random forest, chance of leaving x spend)** | **£10,700** |
 
+![Profit by targeting method](reports/figures/headline_test.png)
+
 What we learned:
 1. **Who you target matters more than the algorithm.** Picking only the customers most likely to leave makes almost no money, because they are small one-time buyers.
 2. **The model beats the best simple rule by 17% on the test month**, but before seeing results we said it had to win by 10% on the validation month too, and it won by only 9.4%. So we recommend **testing it in a small pilot before replacing the rule.**
 3. **Use a fixed voucher (for example £5 to £10), not a % discount.** A % discount given to good customers who would have stayed anyway loses money.
+
+![Profit by budget size](reports/figures/capacity_curve_test.png)
+
+**See the full story with tables and charts in [`notebooks/walkthrough.ipynb`](notebooks/walkthrough.ipynb).**
 
 ## The data
 [Online Retail II](https://archive.ics.uci.edu/dataset/502/online+retail+ii) from the UCI Machine Learning Repository: every purchase of a real UK online gift shop from Dec 2009 to Dec 2011 (about 1 million rows, 5,875 customers after cleaning). License: CC BY 4.0, free to use with credit. Customers only appear as ID numbers.
