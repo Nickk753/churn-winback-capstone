@@ -5,18 +5,18 @@ selected model,fixed voucher GBP 10,567,5030.42
 selected model,fixed voucher GBP 20,567,-639.58
 selected model,5% off all next-quarter spend,567,-32405.41
 selected model,10% off all next-quarter spend,567,-75511.25
-B2 recency x value rule,none (main analysis),493,9130.76
-B2 recency x value rule,fixed voucher GBP 5,493,6665.76
-B2 recency x value rule,fixed voucher GBP 10,493,4200.76
-B2 recency x value rule,fixed voucher GBP 20,493,-729.24
-B2 recency x value rule,5% off all next-quarter spend,493,-30881.32
-B2 recency x value rule,10% off all next-quarter spend,493,-70893.41
 B1 recency rule,none (main analysis),246,1888.93
 B1 recency rule,fixed voucher GBP 5,246,658.93
 B1 recency rule,fixed voucher GBP 10,246,-571.07
 B1 recency rule,fixed voucher GBP 20,246,-3031.07
 B1 recency rule,5% off all next-quarter spend,246,-177.69
 B1 recency rule,10% off all next-quarter spend,246,-2244.3
+B2 recency x value rule,none (main analysis),493,9130.76
+B2 recency x value rule,fixed voucher GBP 5,493,6665.76
+B2 recency x value rule,fixed voucher GBP 10,493,4200.76
+B2 recency x value rule,fixed voucher GBP 20,493,-729.24
+B2 recency x value rule,5% off all next-quarter spend,493,-30881.32
+B2 recency x value rule,10% off all next-quarter spend,493,-70893.41
 random_forest risk only,none (main analysis),218,968.55
 random_forest risk only,fixed voucher GBP 5,218,-121.45
 random_forest risk only,fixed voucher GBP 10,218,-1211.45

@@ -1,7 +1,7 @@
-phase,system,targeting,training_data,contacted,campaign_value_gbp,churn_value_captured_share,precision_at_k,recall_at_k,roc_auc,pr_auc,brier
-validation,logistic_regression,risk_x_value,single snapshot 2011-03-01,865,16190.74,0.4848,0.4925,0.1555,0.7973,0.8443,0.1681
-validation,logistic_regression,risk_x_value,pooled 4 monthly snapshots,865,16097.94,0.4824,0.4393,0.1387,0.7982,0.8474,0.1716
-validation,random_forest,risk_x_value,single snapshot 2011-03-01,865,16077.49,0.4819,0.4798,0.1515,0.799,0.8431,0.1665
-validation,random_forest,risk_x_value,pooled 4 monthly snapshots,865,16187.08,0.4847,0.4682,0.1478,0.7965,0.8459,0.1697
-validation,gradient_boosting,risk_x_value,single snapshot 2011-03-01,865,15911.81,0.4776,0.5145,0.1624,0.782,0.8281,0.1749
-validation,gradient_boosting,risk_x_value,pooled 4 monthly snapshots,865,16103.88,0.4825,0.496,0.1566,0.7883,0.8366,0.1732
+system,training_data,contacted,campaign_value_gbp,churn_value_captured_share,precision_at_k,recall_at_k,roc_auc,pr_auc,brier
+logistic_regression,single snapshot 2011-03-01,865,16190.74,0.4848,0.4925,0.1555,0.7973,0.8443,0.1681
+logistic_regression,pooled 4 monthly snapshots,865,16097.94,0.4824,0.4393,0.1387,0.7982,0.8474,0.1716
+random_forest,single snapshot 2011-03-01,865,16077.49,0.4819,0.4798,0.1515,0.799,0.8431,0.1665
+random_forest,pooled 4 monthly snapshots,865,16187.08,0.4847,0.4682,0.1478,0.7965,0.8459,0.1697
+gradient_boosting,single snapshot 2011-03-01,865,15911.81,0.4776,0.5145,0.1624,0.782,0.8281,0.1749
+gradient_boosting,pooled 4 monthly snapshots,865,16103.88,0.4825,0.496,0.1566,0.7883,0.8366,0.1732

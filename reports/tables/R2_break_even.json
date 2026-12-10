@@ -1,4 +1,4 @@
 {
   "break_even_save_rate_selected": 0.039,
-  "note": "Campaign profit is positive only if the offer wins back at least this share of contacted churners."
+  "note": "The campaign only makes money if the voucher wins back at least this share of contacted churners."
 }

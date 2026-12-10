@@ -1,88 +1,95 @@
-"""Turn transactions into one row per (customer, cutoff date).
+# Step 2: turn purchases into one row per customer at a given date (a "snapshot").
+#
+# For a date like 2011-06-01 we take every customer who bought in the year before it.
+# Features (what we know about them) only use data BEFORE the date.
+# The label (did they churn?) only uses the 90 days AFTER the date.
 
-One row = one customer who bought at least once in the 365 days before the cutoff.
-Features use ONLY data before the cutoff. The label uses ONLY the 90 days after it.
-"""
 import numpy as np
 import pandas as pd
 
 from . import config
 
 FEATURES = [
-    "recency_days",        # days since last purchase
-    "frequency",           # number of purchase invoices in the last 12 months
-    "monetary",            # net spend (purchases minus returns) in the last 12 months, GBP
-    "avg_order_value",     # purchase spend / number of invoices
-    "n_products",          # distinct products bought
-    "tenure_days",         # days since first purchase seen in the data
-    "orders_last_90",      # invoices in the last 90 days
-    "spend_last_90",       # purchase spend in the last 90 days
-    "spend_prev_90",       # purchase spend 90-180 days before the cutoff
-    "mean_gap_days",       # average days between invoices (NaN if only one invoice)
-    "overdue_ratio",       # recency / mean_gap: >1 means "later than usual"
-    "return_rate",         # returned value / purchased value
-    "is_uk",               # 1 if the customer is in the United Kingdom
+    "recency_days",       # days since last purchase
+    "frequency",          # number of orders in the last 12 months
+    "monetary",           # money spent in the last 12 months, minus returns (GBP)
+    "avg_order_value",    # average money per order
+    "n_products",         # number of different products bought
+    "tenure_days",        # days since their very first purchase
+    "orders_last_90",     # orders in the last 90 days
+    "spend_last_90",      # money spent in the last 90 days
+    "spend_prev_90",      # money spent 90 to 180 days ago
+    "mean_gap_days",      # average days between orders (empty if only 1 order)
+    "overdue_ratio",      # recency / usual gap. Above 1 = "later than usual"
+    "return_rate",        # share of the money that was returned
+    "is_uk",              # 1 if the customer is in the UK
 ]
 
 
-def build_snapshot(tx: pd.DataFrame, cutoff: str) -> pd.DataFrame:
-    c = pd.Timestamp(cutoff)
-    start = c - pd.Timedelta(days=config.LOOKBACK_DAYS)
-    end_label = c + pd.Timedelta(days=config.HORIZON_DAYS)
+def build_snapshot(tx, date):
+    date = pd.Timestamp(date)
+    start = date - pd.Timedelta(days=config.LOOKBACK_DAYS)
+    end = date + pd.Timedelta(days=config.HORIZON_DAYS)
 
-    before = tx[tx["InvoiceDate"] < c]
-    window = before[before["InvoiceDate"] >= start]
-    buys = window[~window["is_return"]]
-    rets = window[window["is_return"]]
+    history = tx[tx["InvoiceDate"] < date]                 # everything before the date
+    last_year = history[history["InvoiceDate"] >= start]   # the 12 months before the date
+    purchases = last_year[~last_year["is_return"]]
+    returns = last_year[last_year["is_return"]]
 
-    inv = (buys.groupby(["CustomerID", "Invoice"])
-               .agg(date=("InvoiceDate", "min"), value=("Revenue", "sum"))
-               .reset_index().sort_values(["CustomerID", "date"]))
-    g = inv.groupby("CustomerID")
-    snap = pd.DataFrame({
-        "last_buy": g["date"].max(),
-        "frequency": g.size(),
-        "buy_value": g["value"].sum(),
-    })
-    snap["recency_days"] = (c - snap["last_buy"]).dt.days
-    snap["avg_order_value"] = snap["buy_value"] / snap["frequency"]
+    # one row per order: when it happened and how much it was worth
+    orders = (purchases.groupby(["CustomerID", "Invoice"])
+              .agg(date=("InvoiceDate", "min"), value=("Revenue", "sum"))
+              .reset_index()
+              .sort_values(["CustomerID", "date"]))
+    by_customer = orders.groupby("CustomerID")
 
-    returned = (-rets.groupby("CustomerID")["Revenue"].sum()).reindex(snap.index).fillna(0)
-    snap["monetary"] = snap["buy_value"] - returned
-    snap["return_rate"] = (returned / snap["buy_value"]).clip(0, 1)
-    snap["n_products"] = buys.groupby("CustomerID")["StockCode"].nunique().reindex(snap.index)
+    s = pd.DataFrame()
+    s["last_order"] = by_customer["date"].max()
+    s["frequency"] = by_customer.size()
+    s["spent"] = by_customer["value"].sum()
+    s["recency_days"] = (date - s["last_order"]).dt.days
+    s["avg_order_value"] = s["spent"] / s["frequency"]
 
-    first_ever = before[~before["is_return"]].groupby("CustomerID")["InvoiceDate"].min()
-    snap["tenure_days"] = (c - first_ever.reindex(snap.index)).dt.days
+    returned = -returns.groupby("CustomerID")["Revenue"].sum()
+    returned = returned.reindex(s.index).fillna(0)
+    s["monetary"] = s["spent"] - returned
+    s["return_rate"] = (returned / s["spent"]).clip(0, 1)
+    s["n_products"] = purchases.groupby("CustomerID")["StockCode"].nunique()
 
-    d90 = c - pd.Timedelta(days=90)
-    d180 = c - pd.Timedelta(days=180)
-    last90 = inv[inv["date"] >= d90].groupby("CustomerID")
-    prev90 = inv[(inv["date"] >= d180) & (inv["date"] < d90)].groupby("CustomerID")
-    snap["orders_last_90"] = last90.size().reindex(snap.index).fillna(0)
-    snap["spend_last_90"] = last90["value"].sum().reindex(snap.index).fillna(0)
-    snap["spend_prev_90"] = prev90["value"].sum().reindex(snap.index).fillna(0)
+    first_purchase = history[~history["is_return"]].groupby("CustomerID")["InvoiceDate"].min()
+    s["tenure_days"] = (date - first_purchase.reindex(s.index)).dt.days
 
-    gaps = inv.groupby("CustomerID")["date"].apply(
-        lambda s: s.diff().dt.days.mean() if len(s) > 1 else np.nan)
-    snap["mean_gap_days"] = gaps.reindex(snap.index)
-    snap["overdue_ratio"] = snap["recency_days"] / snap["mean_gap_days"].clip(lower=1)
+    days_90 = date - pd.Timedelta(days=90)
+    days_180 = date - pd.Timedelta(days=180)
+    recent = orders[orders["date"] >= days_90].groupby("CustomerID")
+    before = orders[(orders["date"] >= days_180) & (orders["date"] < days_90)].groupby("CustomerID")
+    s["orders_last_90"] = recent.size().reindex(s.index).fillna(0)
+    s["spend_last_90"] = recent["value"].sum().reindex(s.index).fillna(0)
+    s["spend_prev_90"] = before["value"].sum().reindex(s.index).fillna(0)
 
-    country = window.groupby("CustomerID")["Country"].agg(lambda s: s.mode().iat[0])
-    snap["is_uk"] = (country.reindex(snap.index) == "United Kingdom").astype(int)
-    snap["country"] = country.reindex(snap.index)
+    def average_gap(dates):
+        if len(dates) < 2:
+            return np.nan
+        return dates.diff().dt.days.mean()
 
-    # ---- label: did the customer buy again in the next 90 days? ----------------
-    future = tx[(tx["InvoiceDate"] >= c) & (tx["InvoiceDate"] < end_label) & (~tx["is_return"])]
-    returners = set(future["CustomerID"].unique())
-    snap["churn"] = (~snap.index.isin(returners)).astype(int)
+    s["mean_gap_days"] = by_customer["date"].apply(average_gap)
+    s["overdue_ratio"] = s["recency_days"] / s["mean_gap_days"].clip(lower=1)
 
-    # value used for the business decision: expected next-quarter revenue if retained
-    snap["quarter_value"] = snap["monetary"].clip(lower=0) / 4.0
-    snap["cutoff"] = cutoff
-    snap = snap.reset_index().rename(columns={"index": "CustomerID"})
-    return snap[["CustomerID", "cutoff", "country"] + FEATURES + ["quarter_value", "churn"]]
+    country = last_year.groupby("CustomerID")["Country"].agg(lambda c: c.mode().iat[0])
+    s["country"] = country.reindex(s.index)
+    s["is_uk"] = (s["country"] == "United Kingdom").astype(int)
+
+    # LABEL: churn = 1 if the customer made no purchase in the 90 days after the date
+    future = tx[(tx["InvoiceDate"] >= date) & (tx["InvoiceDate"] < end) & (~tx["is_return"])]
+    s["churn"] = (~s.index.isin(future["CustomerID"].unique())).astype(int)
+
+    # What the customer is worth to the shop: expected spend next quarter if they stay
+    s["quarter_value"] = s["monetary"].clip(lower=0) / 4
+
+    s["cutoff"] = str(date.date())
+    s = s.reset_index()
+    return s[["CustomerID", "cutoff", "country"] + FEATURES + ["quarter_value", "churn"]]
 
 
-def build_panel(tx: pd.DataFrame, cutoffs: list[str]) -> pd.DataFrame:
-    return pd.concat([build_snapshot(tx, c) for c in cutoffs], ignore_index=True)
+def build_many_snapshots(tx, dates):
+    return pd.concat([build_snapshot(tx, d) for d in dates], ignore_index=True)

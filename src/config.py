@@ -1,36 +1,33 @@
-"""Single place for every assumption used in the project.
+# All the settings and assumptions of the project, in one place.
 
-Change a number here and re-run `python -m src.run_experiments` to see its effect.
-"""
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[1]
-RAW_XLSX = ROOT / "data" / "raw" / "online_retail_II.xlsx"
-CACHE_CSV = ROOT / "data" / "interim" / "transactions_clean.csv.gz"
-REPORTS = ROOT / "reports"
-TABLES = REPORTS / "tables"
-FIGURES = REPORTS / "figures"
+ROOT = Path(__file__).parent.parent
+RAW_FILE = ROOT / "data" / "raw" / "online_retail_II.xlsx"
+CLEAN_FILE = ROOT / "data" / "interim" / "transactions_clean.csv.gz"
+TABLES = ROOT / "reports" / "tables"
+FIGURES = ROOT / "reports" / "figures"
+MODEL_FILE = ROOT / "models" / "final_model.joblib"
 
 SEED = 42
 
-# ---- Problem framing -------------------------------------------------------
-LOOKBACK_DAYS = 365   # features use the 12 months before the cutoff date
-HORIZON_DAYS = 90     # churn = no purchase in the 90 days after the cutoff
+# How we define churn
+LOOKBACK_DAYS = 365   # we describe each customer using their last 12 months
+HORIZON_DAYS = 90     # churn = no purchase in the next 90 days
 
-# Monthly snapshot dates (cutoffs). Each one needs a full 365-day lookback
-# (data starts 2009-12-01) and a full 90-day label window.
-TRAIN_CUTOFFS_FOR_VALIDATION = ["2010-12-01", "2011-01-01", "2011-02-01", "2011-03-01"]
-VALIDATION_CUTOFF = "2011-06-01"
-TRAIN_CUTOFFS_FOR_TEST = TRAIN_CUTOFFS_FOR_VALIDATION + ["2011-04-01", "2011-05-01", "2011-06-01"]
-TEST_CUTOFF = "2011-09-01"    # touched once, after the model was chosen
+# Dates where we take a "snapshot" of all customers.
+# The data starts on 2009-12-01, so the first snapshot with a full year of history is 2010-12-01.
+TRAIN_DATES_FOR_VALIDATION = ["2010-12-01", "2011-01-01", "2011-02-01", "2011-03-01"]
+VALIDATION_DATE = "2011-06-01"     # used to choose the model
+TRAIN_DATES_FOR_TEST = TRAIN_DATES_FOR_VALIDATION + ["2011-04-01", "2011-05-01", "2011-06-01"]
+TEST_DATE = "2011-09-01"           # used only once, at the end
 
-# ---- Decision / campaign economics (assumptions, see sensitivity analysis) --
-CAPACITY_SHARE = 0.20       # the shop can send win-back offers to 20% of active customers
-SAVE_RATE = 0.20            # share of contacted true churners who come back because of the offer
-GROSS_MARGIN = 0.35         # margin kept on recovered revenue, after the discount
-COST_PER_CONTACT = 3.00     # GBP per offer sent (voucher handling, email/print)
-# Recovered revenue for a saved customer = one quarter of their trailing-12-month net spend.
+# Business assumptions for the voucher campaign
+CAPACITY = 0.20          # the shop can send vouchers to 20% of active customers
+SAVE_RATE = 0.20         # 20% of contacted customers who would leave come back thanks to the voucher
+MARGIN = 0.35            # profit margin on the money they spend after coming back
+COST_PER_CONTACT = 3.0   # GBP per voucher sent
 
-# ---- Evaluation contract ---------------------------------------------------
-MIN_RELATIVE_GAIN = 0.10    # model must beat the best baseline by >= 10% on validation value
+# Our "contract": the model must beat the best simple rule by at least 10% on the validation month
+MIN_GAIN = 0.10
 N_BOOTSTRAP = 1000
