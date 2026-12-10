@@ -40,7 +40,7 @@ _Teammates: add your own entries at the end (any other AI tool you used, anythin
 6. **Results matched after simplification.** We compared every table in `reports/tables/` with the previous version. All numbers were identical.
 7. **Every team member reproduces the result** (to complete, write your name, date and result):
    - Nicolae Jumbei, 10 Dec, Google Colab: ____
-   - Miguel Eugene del Olmo: ____
+   - Miguel Eugene del Olmo, 10 Dec: reproduced £10,700
    - Jose Vila Rouco: ____
 
 ## 4. Mistakes and fixes
