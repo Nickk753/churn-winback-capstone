@@ -4,6 +4,9 @@ Usage:  python -m src.run_experiments
 Outputs: reports/tables/*.csv|json, reports/figures/*.png, models/final_model.joblib
 """
 import json
+import os
+
+os.environ.setdefault("OMP_NUM_THREADS", "1")  # single-threaded maths -> identical numbers on every run
 
 import joblib
 import matplotlib
