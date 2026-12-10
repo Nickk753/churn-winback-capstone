@@ -1,0 +1,10 @@
+{
+  "missed_churners": 1884,
+  "missed_churn_value_gbp": 205547.76,
+  "top10_missed_value_gbp": 8232.94,
+  "top10_missed_median_recency_days": 41.5,
+  "top10_missed_median_frequency": 8.5,
+  "contacted_non_churners": 567,
+  "contacted_non_churners_median_recency_days": 62.0,
+  "contacted_churners_median_recency_days": 139.0
+}

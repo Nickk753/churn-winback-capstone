@@ -1,0 +1,22 @@
+capacity_share,system,campaign_value_gbp
+0.05,selected model,6037.92
+0.05,B1 recency rule,483.8
+0.05,B2 recency x value rule,5677.64
+0.1,selected model,8146.47
+0.1,B1 recency rule,1050.33
+0.1,B2 recency x value rule,7427.15
+0.15,selected model,9644.41
+0.15,B1 recency rule,1467.13
+0.15,B2 recency x value rule,8276.51
+0.2,selected model,10700.42
+0.2,B1 recency rule,1888.93
+0.2,B2 recency x value rule,9130.76
+0.3,selected model,12648.25
+0.3,B1 recency rule,3853.23
+0.3,B2 recency x value rule,10579.82
+0.4,selected model,13929.52
+0.4,B1 recency rule,5987.45
+0.4,B2 recency x value rule,11781.13
+0.5,selected model,14927.82
+0.5,B1 recency rule,8108.25
+0.5,B2 recency x value rule,12360.81

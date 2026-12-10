@@ -1,0 +1,10 @@
+{
+  "validation_cutoff": "2011-06-01",
+  "validation_churn_rate": 0.6337,
+  "validation_pr_auc": 0.8459,
+  "validation_roc_auc": 0.7965,
+  "test_cutoff": "2011-09-01",
+  "test_churn_rate": 0.5046,
+  "test_pr_auc": 0.7303,
+  "test_roc_auc": 0.7639
+}

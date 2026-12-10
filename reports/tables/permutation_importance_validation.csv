@@ -1,0 +1,14 @@
+feature,importance_mean,importance_std
+monetary,0.0077,0.0014
+tenure_days,0.0071,0.0024
+frequency,0.0063,0.0027
+recency_days,0.0055,0.0026
+n_products,0.0054,0.0022
+orders_last_90,0.0038,0.0018
+avg_order_value,0.0024,0.0015
+spend_prev_90,0.0023,0.0013
+mean_gap_days,0.0019,0.0026
+spend_last_90,0.0018,0.0013
+return_rate,0.0001,0.0006
+is_uk,0.0001,0.0006
+overdue_ratio,-0.0008,0.0017

@@ -1,0 +1,21 @@
+{
+  "selected_system": "random_forest",
+  "selected_targeting": "risk_x_value",
+  "selected_validation_value_gbp": 16187.08,
+  "best_baseline": "B2_recency_x_value_rule",
+  "best_baseline_validation_value_gbp": 14796.97,
+  "relative_gain_on_validation": 0.0939,
+  "contract_threshold": 0.1,
+  "passes_validation_gate": false,
+  "test_value_selected_gbp": 10700.42,
+  "test_value_best_baseline_gbp": 9130.76,
+  "relative_gain_on_test": 0.1719,
+  "bootstrap_test_difference": {
+    "mean_diff_gbp": 1571.81,
+    "ci95_low": 649.6,
+    "ci95_high": 2516.24,
+    "share_of_resamples_A_better": 1.0
+  },
+  "passes_test_check": true,
+  "contract_verdict": "REJECT model, keep baseline rule"
+}

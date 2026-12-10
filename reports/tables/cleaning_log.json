@@ -1,0 +1,11 @@
+{
+  "raw_rows": 1067371,
+  "after_dropping_exact_duplicates": 1033036,
+  "after_dropping_missing_customer_id": 797885,
+  "after_dropping_fee_codes": 794225,
+  "after_dropping_zero_price_or_qty": 794165,
+  "final_rows": 794165,
+  "customers": 5875,
+  "date_min": "2009-12-01 07:45:00",
+  "date_max": "2011-12-09 12:50:00"
+}

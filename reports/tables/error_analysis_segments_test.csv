@@ -1,0 +1,11 @@
+segment_type,segment,customers,churn_rate,share_contacted,precision_among_contacted,churners_reached,churn_value_reached
+orders,one-time buyer,1578,0.727,0.056,0.674,0.052,0.267
+orders,repeat buyer,2746,0.377,0.283,0.307,0.23,0.551
+country,UK,3937,0.507,0.184,0.335,0.122,0.456
+country,non-UK,387,0.475,0.362,0.393,0.299,0.659
+value,Q1 lowest value,1081,0.737,0.0,,0.0,0.0
+value,Q2,1081,0.644,0.0,,0.0,0.0
+value,Q3,1081,0.45,0.228,0.538,0.274,0.33
+value,Q4 highest value,1081,0.188,0.572,0.267,0.813,0.88
+tenure,established,3638,0.499,0.22,0.338,0.149,0.489
+tenure,new (<180 days),686,0.536,0.096,0.424,0.076,0.421
