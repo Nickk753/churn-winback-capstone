@@ -299,7 +299,7 @@ def main():
     fig.tight_layout(); fig.savefig(config.FIGURES / "permutation_importance.png", dpi=160); plt.close(fig)
 
     # headline comparison figure (test)
-    labels = ["B0 random", "B1 recency rule", "B2 recency x value", "Selected model"]
+    labels = ["B0\nrandom", "B1\nlongest away", "B2\naway x value", "Selected\nmodel"]
     vals = [test_table[test_table.system == "B0_random"].iloc[0]["campaign_value_gbp"],
             test_table[test_table.system == "B1_recency_rule"].iloc[0]["campaign_value_gbp"],
             test_table[test_table.system == "B2_recency_x_value_rule"].iloc[0]["campaign_value_gbp"],

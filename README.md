@@ -39,6 +39,7 @@ src/evaluate.py         decision metrics: campaign profit at capacity, bootstrap
 src/run_experiments.py  runs E1-E4, selection, test, robustness, error analysis, figures
 src/score.py            DEMO: contact list for any date
 scripts/get_data.py     downloads the dataset and checks its SHA-256
+scripts/build_package_pdf.py  builds the submitted PDF from reports/tables (team details in scripts/package_info.json)
 reports/tables/         every result table (CSV/JSON) cited in the PDF
 reports/figures/        every figure cited in the PDF
 AI_USE.md               detailed AI-use and verification log
