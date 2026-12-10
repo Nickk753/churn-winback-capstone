@@ -1,7 +1,7 @@
 # Who should get the win-back voucher?
 
 Capstone project, AI & Machine Learning for Business, IE NYC, Fall 2026
-Team: Miguel Eugene del Olmo, Nicolae Jumbei, Jose Vila Rouco
+Team MINOSE: Miguel Eugene del Olmo, Nicolae Jumbei, Jose Vila Rouco
 
 ## The problem
 A small online shop loses customers who quietly stop buying. The owner can send a "come back" voucher to only **20% of customers**.
@@ -34,7 +34,24 @@ What we learned:
 [Online Retail II](https://archive.ics.uci.edu/dataset/502/online+retail+ii) from the UCI Machine Learning Repository: every purchase of a real UK online gift shop from Dec 2009 to Dec 2011 (about 1 million rows, 5,875 customers after cleaning). License: CC BY 4.0, free to use with credit. Customers only appear as ID numbers.
 
 ## How to run it
-You need Python 3.11 or newer. (Or use Google Colab: it already has Python.)
+
+### Option A: Google Colab (easiest, nothing to install)
+Open a new notebook at colab.research.google.com, paste this into one cell and press Run:
+
+```
+%cd /content
+!rm -rf churn-winback-capstone
+!git clone https://github.com/Nickk753/churn-winback-capstone
+%cd churn-winback-capstone
+!pip install -q -r requirements.txt
+!python get_data.py
+!python -m src.run_experiments
+!python -m src.demo --date 2011-09-01 --capacity 0.20
+```
+Colab may print a red pip warning about `google-colab` or `numba` versions: it does not affect this project.
+
+### Option B: your own computer (Terminal)
+You need Python 3.11 or newer.
 
 ```bash
 git clone https://github.com/Nickk753/churn-winback-capstone
