@@ -3,6 +3,8 @@
 Capstone project, AI & Machine Learning for Business, IE NYC, Fall 2026
 Team MINOSE: Miguel Eugene del Olmo, Nicolae Jumbei, Jose Vila Rouco
 
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Nickk753/churn-winback-capstone/blob/main/notebooks/walkthrough.ipynb) ← the whole project step by step, with tables and charts
+
 ## The problem
 A small online shop loses customers who quietly stop buying. The owner can send a "come back" voucher to only **20% of customers**.
 **Which customers should get it?**
@@ -73,7 +75,8 @@ The last command prints the voucher list and how much profit it would have made.
 If `get_data.py` can't download, get the zip from the UCI link above and put `online_retail_II.xlsx` in `data/raw/`.
 
 ## Step-by-step notebook
-**`notebooks/walkthrough.ipynb`** explains the whole project one step at a time, with the outputs already shown. In Colab: File → Open notebook → GitHub → `Nickk753/churn-winback-capstone`.
+**`notebooks/walkthrough.ipynb`** explains the whole project one step at a time, with the outputs already shown.
+Open it in Colab with the button at the top, or this link: https://colab.research.google.com/github/Nickk753/churn-winback-capstone/blob/main/notebooks/walkthrough.ipynb, then Runtime → Run all.
 
 ## Files
 | File | What it does |
