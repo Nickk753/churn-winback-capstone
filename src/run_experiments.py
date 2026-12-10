@@ -198,6 +198,25 @@ def main():
                "note": "Campaign profit is positive only if the offer wins back at least this share of contacted churners."},
               "R2_break_even.json")
 
+    # ---------- robustness 2b: cost of discounts given to customers who would have stayed ----------
+    # Added after the main results were produced (see AI_USE.md). Not used for model selection.
+    subsidy_rows = []
+    systems = [("selected model", s_test), ("B2 recency x value rule", test_scores["B2_recency_x_value_rule"]),
+               ("B1 recency rule", test_scores["B1_recency_rule"]),
+               (f"{selection['selected_system']} risk only", test_scores[f"{selection['selected_system']}|risk_only"])]
+    scenarios = [("none (main analysis)", "none", 0.0), ("fixed voucher GBP 5", "fixed", 5.0),
+                 ("fixed voucher GBP 10", "fixed", 10.0), ("fixed voucher GBP 20", "fixed", 20.0),
+                 ("5% off all next-quarter spend", "percent", 0.05), ("10% off all next-quarter spend", "percent", 0.10)]
+    for label, sc in systems:
+        m_ = top_k_mask(sc, config.CAPACITY_SHARE)
+        stayers = m_ & (y == 0)
+        for scen, kind, amt in scenarios:
+            extra = amt * stayers.sum() if kind == "fixed" else amt * q[stayers].sum() if kind == "percent" else 0.0
+            subsidy_rows.append({"system": label, "offer_design": scen,
+                                 "contacted_customers_who_stayed": int(stayers.sum()),
+                                 "campaign_value_gbp": round(campaign_value(y, q, m_) - extra, 2)})
+    pd.DataFrame(subsidy_rows).to_csv(config.TABLES / "R5_offer_design_subsidy_test.csv", index=False)
+
     # ---------- robustness 3: noisy spend data ----------
     rng = np.random.default_rng(config.SEED)
     noisy = test.copy()
