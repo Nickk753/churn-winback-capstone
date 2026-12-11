@@ -41,7 +41,7 @@ _Teammates: add your own entries at the end (any other AI tool you used, anythin
 7. **Every team member reproduces the result** (to complete, write your name, date and result):
    - Nicolae Jumbei, 10 Dec, Google Colab: ____
    - Miguel Eugene del Olmo, 10 Dec: reproduced £10,700
-   - Jose Vila Rouco: ____
+   - Jose Vila Rouco, 10 Dec, Google Colab and Mac: reproduced £10,700
 
 ## 4. Mistakes and fixes
 
@@ -60,3 +60,7 @@ _Teammates: add your own entries at the end (any other AI tool you used, anythin
 
 - All reported results come from the public dataset and the code in this repository.
 - Each team member writes their own individual contribution statement in `CONTRIBUTIONS.md`.
+
+## 6. Teammates' additional AI use
+
+- **Jose Vila Rouco:** used an AI assistant to build an independent second version of the pipeline on the same data, as a cross-check. It reached the same verdict (keep the recency × value rule). That version is not part of this repository.
