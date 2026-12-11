@@ -9,4 +9,4 @@ Each member writes their own statement: what they actually did, which files or s
 - Tested and validated the evaluation and demo code, including the top 20% targeting rule and profit calculation. Reproduced the £10,700 result, checked the voucher-cost failure case, and verified that the final demo outputs matched the saved result tables.
 
 ## Jose Vila Rouco
-- Built an independent second version of the pipeline on the same data with an AI assistant as a cross-check; it reached the same verdict: keep the recency × value rule. Re-ran the team repository in Colab and on a Mac to confirm the £10,700 result.
+- Built a full, independent second implementation of the churn pipeline on the same data (with an AI assistant) as a cross-check; it reached the same verdict: keep the recency × value rule. Contributed to the data research and the stakeholder and decision framing, and leads the preparation of the final presentation. Re-ran the team repository in Colab and on a Mac to confirm the £10,700 result.

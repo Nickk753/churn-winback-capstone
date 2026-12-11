@@ -63,4 +63,4 @@ _Teammates: add your own entries at the end (any other AI tool you used, anythin
 
 ## 6. Teammates' additional AI use
 
-- **Jose Vila Rouco:** used an AI assistant to build an independent second version of the pipeline on the same data, as a cross-check. It reached the same verdict (keep the recency × value rule). That version is not part of this repository.
+- **Jose Vila Rouco:** used an AI assistant to build a full, independent second implementation of the pipeline on the same data, as a cross-check. It reached the same verdict (keep the recency × value rule). That version is not part of this repository.
